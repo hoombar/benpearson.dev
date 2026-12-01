@@ -301,6 +301,35 @@ time,
   width: 100%;
 }
 
+.article-body .clip-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+  gap: 12px;
+  margin-block: 1rem;
+}
+
+.article-body .clip-gallery figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.article-body .clip-gallery figcaption {
+  text-align: center;
+}
+
+.article-body .clip-landscape {
+  display: block;
+  max-width: 360px;
+}
+
+.article-body .clip-gallery img,
+.article-body .clip-landscape img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
 @media (max-width: 720px) {
   .article-body .img-pair {
     grid-template-columns: 1fr;
