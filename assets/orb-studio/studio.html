@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orb Studio · Ben Pearson</title>
+<style>
+  * { box-sizing:border-box }
+  body {
+    margin:0; background:#0a0b10; color:#f5f6fa; font:14px system-ui,sans-serif;
+    min-height:100svh; display:flex; flex-direction:column;
+  }
+  header, button, nav, label, .settings { display:flex; align-items:center }
+  header { justify-content:space-between; padding:22px 5vw }
+  h1 { display:flex; align-items:center; gap:12px; font-size:18px; letter-spacing:-.6px; margin:0 }
+  svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round }
+  h1 svg { width:26px; height:26px; stroke-width:2.2 }
+  button {
+    cursor:pointer; justify-content:center; background:transparent; border:0;
+    color:#a9abb6; font:500 14px system-ui; gap:8px; padding:12px 19px; border-radius:30px;
+  }
+  button:hover { color:white; background:#ffffff0a }
+  button[aria-pressed=true] { background:#f5f6fa; color:#101116 }
+  #sound, nav { border:1px solid #ffffff20; background:#13151c; border-radius:32px }
+  #sound { padding:10px 16px; color:#eee }
+  #sound:hover { background:#23242b }
+  main { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding-bottom:6vh }
+  canvas { width:min(100vw,60svh,610px); aspect-ratio:1; display:block }
+  #status { font:12px monospace; text-transform:uppercase; letter-spacing:2px; margin:-2vh 0 32px }
+  nav { padding:5px; gap:3px }
+  .settings { width:min(430px,86vw); gap:26px 32px; margin-top:30px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .settings[hidden] { display:none }
+  label { flex:1; flex-wrap:wrap; justify-content:space-between; gap:14px; color:#c5c6cf; font-size:13px }
+  output { font:12px monospace; color:#9496a4 }
+  input { width:100%; min-width:0; margin:0; height:5px; accent-color:#ececf1; cursor:pointer }
+  #speech-effects { align-items:start }
+  .spectrum { display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; color:#c5c6cf; font-size:13px }
+  .spectrum::after { content:""; width:100%; height:5px; border-radius:4px; background:linear-gradient(to right,white,#ff8800,red) }
+  p { font-size:12px; color:#9294a1; margin:30px 0 0; text-align:center }
+  #speech-effects.listening .spectrum::after { background:linear-gradient(to right,white,#00ddff,#004cff) }
+  @media(max-width:680px) {
+    nav { width:94vw; border-radius:22px }
+    nav button { font-size:12px; padding:10px 0; flex:1; flex-direction:column; border-radius:17px }
+    #status { margin:0 0 24px }
+  }
+  @media(max-height:800px) {
+    header { padding:12px 4vw }
+    main { padding-bottom:16px }
+    canvas { width:min(98vw,48svh) }
+    .settings, p { margin-top:18px }
+    #status { margin:0 0 16px }
+  }
+  @media(max-width:360px) {
+    h1 svg { display:none }
+    nav button { font-size:11px }
+    .settings { gap:14px }
+  }
+</style>
+<header>
+  <h1><svg viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-8v6"/></svg>Orb studio</h1>
+  <button id="sound" aria-pressed="false">
+    <svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path id="waves" d="m17 10 5 5m0-5-5 5"/></svg>
+    <span>Sound off</span>
+  </button>
+</header>
+<main>
+  <canvas aria-label="Animated dot orb"></canvas>
+  <div id="status" aria-live="polite"></div>
+  <nav aria-label="Preview state">
+    <button data-state="listening"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></svg>Listening</button>
+    <button data-state="speaking"><svg viewBox="0 0 24 24"><path d="M2 10v4m5-8v12m5-16v20m5-15v10m5-7v4"/></svg>Speaking</button>
+    <button data-state="music"><svg viewBox="0 0 24 24"><path d="M9 18V6l12-3v12M9 10l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></svg>Hold music</button>
+    <button data-state="tool"><svg viewBox="0 0 24 24"><path d="M5 18a9 9 0 1 1 6 3M8 10h1m6 0h1M4 22l3-6 7-2"/></svg>Tool call</button>
+    <button data-state="idle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="1 4"/></svg>Idle</button>
+  </nav>
+  <div class="settings">
+    <label>Bounce <output></output><input id="bounce" type="range" value="65"></label>
+    <label>Amplitude <output></output><input id="amplitude" type="range" value="70"></label>
+  </div>
+  <div class="settings" id="speech-effects">
+    <label>Stretch <output></output><input id="stretch" type="range" value="60"></label>
+    <div class="spectrum"><span>Quiet</span><span>Loud</span></div>
+  </div>
+  <p id="hint"></p>
+</main>
+<script type="module" src="orb.js"></script>
+</html>

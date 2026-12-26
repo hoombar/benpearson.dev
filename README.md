@@ -28,7 +28,18 @@ tags:
 ---
 ```
 
-Use `post` for polished articles, `lab` for experiments and implementation notes, and `thought` for standalone ideas or observations that do not need a project or code behind them. Keep generated or experimental posts as `draft: true`. Preview drafts locally with `hugo server -D --port 1313`. To publish a post, remove `draft: true` or set it to `false`, then commit and push.
+Use `post` for polished articles, `lab` for experiments and implementation notes, and `thought` for standalone ideas or observations that do not need a project or code behind them. Keep generated or experimental posts as `draft: true`. To publish a post, remove `draft: true` or set it to `false`, then commit and push.
+
+### Preview drafts on the local network
+
+Use the machine's current LAN IPv4 address so links and live reload work from other devices. On Linux with a default LAN route:
+
+```bash
+LAN_IP=$(ip -4 route get 1.1.1.1 | awk '{for (i=1;i<NF;i++) if ($i=="src") print $(i+1)}')
+hugo server -D --bind 0.0.0.0 --port 1313 --baseURL "http://${LAN_IP}:1313/"
+```
+
+If the default route uses a VPN, set `LAN_IP` to the Ethernet or Wi-Fi address instead. Open `http://<LAN_IP>:1313/` on the other device.
 
 ### Images And Other Post Media
 
