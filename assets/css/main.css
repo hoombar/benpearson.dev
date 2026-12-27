@@ -340,19 +340,23 @@ time,
 }
 
 @media (min-width: 880px) {
+  /* Fills the space under the links, with the drawing centred in it. */
   .post-dots {
     bottom: 0;
     box-sizing: border-box;
+    container-type: size;
+    display: grid;
     left: 0;
-    padding: 0 20px 22px;
+    padding: 32px 20px;
+    place-items: center;
     position: fixed;
+    top: var(--links-end, 440px);
     width: 280px;
   }
 
   .post-dots canvas {
-    aspect-ratio: 1;
-    height: auto;
-    max-height: calc(100vh - 440px);
+    height: min(100cqw, 100cqh);
+    width: min(100cqw, 100cqh);
   }
 
   .post-dots a {

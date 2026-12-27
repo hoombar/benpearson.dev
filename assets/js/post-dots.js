@@ -89,6 +89,9 @@ const wake = loop(dt => {
   set(next);
   // On a phone the bar slides in once the header has scrolled away.
   stage.parentElement.classList.toggle("shown", header.getBoundingClientRect().bottom <= 0);
+  // On a desktop the drawing is centred between the sidebar links and the bottom of the window.
+  const end = `${Math.round(header.lastElementChild.getBoundingClientRect().bottom - header.getBoundingClientRect().top)}px`;
+  if (stage.parentElement.style.getPropertyValue("--links-end") !== end) stage.parentElement.style.setProperty("--links-end", end);
   const size = Math.min(stage.clientWidth, stage.clientHeight), w = stage.clientWidth, h = stage.clientHeight;
   if (!size) return false;
   const ctx = fit(stage, w, h, 3), scale = size / 288, R = Math.max(1.05, 3 * scale);
