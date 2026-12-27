@@ -11,7 +11,7 @@ const execFileAsync = promisify(execFile);
 test("homepage renders m10c-inspired sidebar shell", async () => {
   const destination = await mkdtemp(path.join(tmpdir(), "benpearson-site-"));
 
-  await execFileAsync("/tmp/opencode/hugo", ["--destination", destination], {
+  await execFileAsync("hugo", ["--destination", destination], {
     cwd: process.cwd(),
   });
 
@@ -35,7 +35,7 @@ test("homepage renders m10c-inspired sidebar shell", async () => {
 test("RSS is generated for writing only", async () => {
   const destination = await mkdtemp(path.join(tmpdir(), "benpearson-site-"));
 
-  await execFileAsync("/tmp/opencode/hugo", ["--destination", destination], {
+  await execFileAsync("hugo", ["--destination", destination], {
     cwd: process.cwd(),
   });
 
@@ -54,7 +54,7 @@ test("RSS is generated for writing only", async () => {
 test("legacy feed URLs redirect to writing RSS", async () => {
   const destination = await mkdtemp(path.join(tmpdir(), "benpearson-site-"));
 
-  await execFileAsync("/tmp/opencode/hugo", ["--destination", destination], {
+  await execFileAsync("hugo", ["--destination", destination], {
     cwd: process.cwd(),
   });
 
@@ -68,7 +68,7 @@ test("legacy feed URLs redirect to writing RSS", async () => {
 test("sidebar keeps activities unlisted", async () => {
   const destination = await mkdtemp(path.join(tmpdir(), "benpearson-site-"));
 
-  await execFileAsync("/tmp/opencode/hugo", ["--destination", destination], {
+  await execFileAsync("hugo", ["--destination", destination], {
     cwd: process.cwd(),
   });
 
@@ -82,7 +82,7 @@ test("sidebar keeps activities unlisted", async () => {
 test("homepage does not repeat the sidebar description as an eyebrow", async () => {
   const destination = await mkdtemp(path.join(tmpdir(), "benpearson-site-"));
 
-  await execFileAsync("/tmp/opencode/hugo", ["--destination", destination], {
+  await execFileAsync("hugo", ["--destination", destination], {
     cwd: process.cwd(),
   });
 
@@ -96,7 +96,7 @@ test("homepage does not repeat the sidebar description as an eyebrow", async () 
 test("theme toggle renders in the content pane", async () => {
   const destination = await mkdtemp(path.join(tmpdir(), "benpearson-site-"));
 
-  await execFileAsync("/tmp/opencode/hugo", ["--destination", destination], {
+  await execFileAsync("hugo", ["--destination", destination], {
     cwd: process.cwd(),
   });
 
@@ -151,7 +151,7 @@ flowchart TD
     { flag: "wx" },
   );
 
-  await execFileAsync("/tmp/opencode/hugo", ["--contentDir", contentDir, "--destination", destination], {
+  await execFileAsync("hugo", ["--contentDir", contentDir, "--destination", destination], {
     cwd: process.cwd(),
   });
 
@@ -181,7 +181,7 @@ sensor.garmin_device_battery_level
     { flag: "wx" },
   );
 
-  await execFileAsync("/tmp/opencode/hugo", ["--contentDir", contentDir, "--destination", destination], {
+  await execFileAsync("hugo", ["--contentDir", contentDir, "--destination", destination], {
     cwd: process.cwd(),
   });
 
@@ -214,7 +214,7 @@ title: "Sections"
     { flag: "wx" },
   );
 
-  await execFileAsync("/tmp/opencode/hugo", ["--contentDir", contentDir, "--destination", destination], {
+  await execFileAsync("hugo", ["--contentDir", contentDir, "--destination", destination], {
     cwd: process.cwd(),
   });
 
@@ -246,7 +246,7 @@ title: "Sections"
 test("activities section renders searchable filters and activity cards", async () => {
   const destination = await mkdtemp(path.join(tmpdir(), "benpearson-site-"));
 
-  await execFileAsync("/tmp/opencode/hugo", ["--destination", destination], {
+  await execFileAsync("hugo", ["--destination", destination], {
     cwd: process.cwd(),
   });
 
@@ -264,7 +264,7 @@ test("activities section renders searchable filters and activity cards", async (
 test("activities JSON index is generated for client-side search", async () => {
   const destination = await mkdtemp(path.join(tmpdir(), "benpearson-site-"));
 
-  await execFileAsync("/tmp/opencode/hugo", ["--destination", destination], {
+  await execFileAsync("hugo", ["--destination", destination], {
     cwd: process.cwd(),
   });
 
@@ -279,7 +279,7 @@ test("activities JSON index is generated for client-side search", async () => {
 test("activity detail pages render metadata, materials, and SVG steps", async () => {
   const destination = await mkdtemp(path.join(tmpdir(), "benpearson-site-"));
 
-  await execFileAsync("/tmp/opencode/hugo", ["--destination", destination], {
+  await execFileAsync("hugo", ["--destination", destination], {
     cwd: process.cwd(),
   });
 
@@ -303,7 +303,7 @@ test("posts carry a drawing, or the first letter of the title without one", asyn
   }
   await writeFile(path.join(contentDir, "writing", "drawn", "dots.svg"), '<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0L9 9"/><path d="M9 0L0 9"/></svg>');
 
-  await execFileAsync("/tmp/opencode/hugo", ["--contentDir", contentDir, "--destination", destination], {
+  await execFileAsync("hugo", ["--contentDir", contentDir, "--destination", destination], {
     cwd: process.cwd(),
   });
 
@@ -319,7 +319,7 @@ test("posts carry a drawing, or the first letter of the title without one", asyn
 test("activities pages leave the drawing out", async () => {
   const destination = await mkdtemp(path.join(tmpdir(), "benpearson-site-"));
 
-  await execFileAsync("/tmp/opencode/hugo", ["--destination", destination], {
+  await execFileAsync("hugo", ["--destination", destination], {
     cwd: process.cwd(),
   });
 
