@@ -1,0 +1,4 @@
+{{- /* The post's drawing: every path in an optional dots.svg, plus a letter to use when there isn't one. */ -}}
+{{- $d := "" -}}
+{{- with .Resources.GetMatch "dots.svg" }}{{ range findRESubmatch `\sd="([^"]+)"` .Content }}{{ $d = printf "%s%s" $d (index . 1) }}{{ end }}{{ end -}}
+{{- return (dict "d" $d "letter" (index (findRE `[\p{L}\p{N}]` .Title 1) 0 | default "B")) -}}

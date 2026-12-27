@@ -1,5 +1,6 @@
 {{ define "main" }}
-  <article class="article">
+  {{ $dots := partial "post-dots.html" . }}
+  <article class="article" data-article data-d="{{ $dots.d }}" data-letter="{{ $dots.letter }}" data-title="{{ .Title }}">
     <header class="article-header">
       <p class="badge">{{ default "note" .Params.content_type }}</p>
       <h1>{{ .Title }}</h1>
@@ -10,4 +11,11 @@
       {{ .Content }}
     </div>
   </article>
+  {{ $next := .PrevInSection | default (index .CurrentSection.RegularPages 0) }}
+  {{ if ne $next.RelPermalink .RelPermalink }}
+    <section class="next">
+      <h2>Read next</h2>
+      {{ partial "writing-card.html" $next }}
+    </section>
+  {{ end }}
 {{ end }}

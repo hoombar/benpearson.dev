@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-148 -148 296 296" fill="none" stroke="currentColor" stroke-width="4">
+  <path d="M0 -112V108"/>
+  <path d="M-52 112H52"/>
+  <path d="M-98 -74L98 -98"/>
+  <path d="M-98 -74L-128 14H-68L-98 -74"/>
+  <path d="M98 -98L68 -10H128L98 -98"/>
+  <path d="M-128 14Q-98 48 -68 14"/>
+  <path d="M68 -10Q98 24 128 -10"/>
+</svg>

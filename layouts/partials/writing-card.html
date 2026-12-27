@@ -1,4 +1,5 @@
-<article class="card">
+{{- $dots := partial "post-dots.html" . -}}
+<article class="card" data-card data-d="{{ $dots.d }}" data-letter="{{ $dots.letter }}" data-title="{{ .Title }}">
   <p class="badge">{{ default "note" .Params.content_type }}</p>
   <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
   {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}

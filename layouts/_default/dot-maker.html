@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Dot maker</title>
+<script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
+{{ range slice "css/main.css" "css/dot-maker.css" }}<link rel="stylesheet" href="{{ (resources.Get . | fingerprint).RelPermalink }}">{{ end }}</head>
+<body><main class="maker">
+  <h1>Dot maker</h1>
+  <p class="intro">Sketch something simple on the left. The right shows exactly what the site will draw.</p>
+  <div class="boards">
+    <figure><svg id="pad" viewBox="-148 -148 296 296" role="img" aria-label="Drawing area"><path id="ink"/><path id="live"/></svg><figcaption>Your sketch</figcaption></figure>
+    <figure><canvas id="out" aria-label="Preview made of 144 dots"></canvas><figcaption>144 dots</figcaption></figure>
+  </div>
+  <p class="tip" id="tip" role="status"></p>
+  <div class="acts"><button id="save" disabled>Save dots.svg</button><button id="undo" disabled>Undo</button><button id="clear" disabled>Start again</button><button id="open">Open an SVG</button><input id="file" type="file" accept=".svg,image/svg+xml" hidden></div>
+  <h2>Then</h2>
+  <ol><li>Put <code>dots.svg</code> in the post’s folder, next to <code>index.md</code>.</li><li>That’s it. The homepage, archive and article all pick it up.</li></ol>
+  <h2>What works</h2>
+  <ul><li>One object, side on or front on. Think road sign, not illustration.</li><li>Between three and eight lines. Every extra line takes dots away from the others.</li><li>Fill the square. Small details vanish.</li></ul>
+  <h2>Or ask an agent for one</h2>
+  <p>Change the first line, paste it into your coding agent, then open the result here to check it.</p>
+  <pre id="prompt">Draw a [PATIO HEATER REMOTE] as a line drawing for my blog and save it as dots.svg in the post's folder.
+
+Rules:
+- viewBox="-128 -128 256 256". The drawing should nearly fill it, centred on 0,0.
+- Only &lt;path&gt; elements, with fill="none" stroke="currentColor". No shapes, text, groups or transforms.
+- Use absolute M to start every separate line.
+- 3 to 8 lines in total. One recognisable object seen from the front or side.
+- The lines get turned into 144 evenly spaced dots, so leave out anything smaller than 20 units and keep parallel lines at least 16 units apart.</pre>
+  <button id="copy">Copy the prompt</button>
+</main>
+<script type="module" src="{{ (slice (resources.Get "js/dot-shapes.js") (resources.Get "js/dot-maker.js") | resources.Concat "js/dot-maker.bundle.js" | fingerprint).RelPermalink }}"></script>
+</body></html>

@@ -292,3 +292,37 @@ test("activity detail pages render metadata, materials, and SVG steps", async ()
   assert.doesNotMatch(html, /How to Set It Up/);
   assert.match(html, /src="\/activities\/paper-plate-owl\/step-0\.svg"/);
 });
+
+test("posts carry a drawing, or the first letter of the title without one", async () => {
+  const root = await mkdtemp(path.join(tmpdir(), "benpearson-dots-"));
+  const contentDir = path.join(root, "content");
+  const destination = path.join(root, "public");
+  for (const [slug, title, date] of [["drawn", "Drawn post", "2026-01-02"], ["plain", "\u201c2 Bins\u201d", "2026-01-01"]]) {
+    await mkdir(path.join(contentDir, "writing", slug), { recursive: true });
+    await writeFile(path.join(contentDir, "writing", slug, "index.md"), `---\ntitle: "${title}"\ndate: ${date}\n---\n\nWords.\n`);
+  }
+  await writeFile(path.join(contentDir, "writing", "drawn", "dots.svg"), '<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0L9 9"/><path d="M9 0L0 9"/></svg>');
+
+  await execFileAsync("/tmp/opencode/hugo", ["--contentDir", contentDir, "--destination", destination], {
+    cwd: process.cwd(),
+  });
+
+  const home = await readFile(path.join(destination, "index.html"), "utf8");
+  assert.match(home, /data-d="M0 0L9 9M9 0L0 9" data-letter="D"/);
+  assert.match(home, /data-d="" data-letter="2"/);
+
+  const drawn = await readFile(path.join(destination, "writing", "drawn", "index.html"), "utf8");
+  assert.match(drawn, /data-stage/);
+  assert.match(drawn, /Read next[\s\S]*href="\/writing\/plain\/"/);
+});
+
+test("activities pages leave the drawing out", async () => {
+  const destination = await mkdtemp(path.join(tmpdir(), "benpearson-site-"));
+
+  await execFileAsync("/tmp/opencode/hugo", ["--destination", destination], {
+    cwd: process.cwd(),
+  });
+
+  const html = await readFile(path.join(destination, "activities", "index.html"), "utf8");
+  assert.doesNotMatch(html, /data-stage/);
+});

@@ -41,6 +41,16 @@ hugo server -D --bind 0.0.0.0 --port 1313 --baseURL "http://${LAN_IP}:1313/"
 
 If the default route uses a VPN, set `LAN_IP` to the Ethernet or Wi-Fi address instead. Open `http://<LAN_IP>:1313/` on the other device.
 
+### Post Drawings
+
+The sidebar (a slim bar on phones) draws whichever post you've scrolled to in 144
+dots. New posts need nothing extra: by default it shows the first letter of the
+title. For a drawing, save a `dots.svg` next to the post's `index.md`.
+
+Make one at `/dot-maker/` on the draft preview server, which also has a prompt for
+asking a coding agent. That page is a draft, so production builds skip it. Every
+`<path>` in the file is used; other shapes are ignored.
+
 ### Images And Other Post Media
 
 Store post media in the same page bundle as `index.md`. Commit those files with the post so Cloudflare Pages has them during the Hugo build.

@@ -1,52 +1,71 @@
 :root {
   color-scheme: light dark;
-  --bg: #fbf3e7;
-  --text: #1f2623;
-  --muted: #62706a;
-  --accent: #9b4d14;
-  --card: #fffaf1;
-  --border: #dfd3c2;
-  --focus: #c7641c;
-  --sidebar-bg: #0f0f0f;
-  --sidebar-surface: #1a1a1a;
-  --sidebar-text: #e6e1d9;
-  --sidebar-muted: #aaa39b;
-  --sidebar-accent: #ff9e3d;
-  --sidebar-amber: #f5c16c;
+  --bg: #fff;
+  --text: #15181b;
+  --muted: #5a626a;
+  --accent: #c02412;
+  --card: #fff;
+  --border: #d9dde1;
+  --focus: #c02412;
+  --sidebar-bg: #e4e7ea;
+  --sidebar-text: #15181b;
+  --sidebar-muted: #4b535b;
+  --sidebar-accent: #c02412;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #181512;
-    --text: #e6e1d9;
-    --muted: #aaa39b;
-    --accent: #ffb15c;
-    --card: #211c17;
-    --border: #3a2a1d;
-    --focus: #f5c16c;
+    --bg: #111315;
+    --text: #eceff1;
+    --muted: #a4acb4;
+    --accent: #ff8a78;
+    --card: #1b1e21;
+    --border: #363b40;
+    --focus: #ff8a78;
+    --sidebar-bg: #202428;
+    --sidebar-text: #fff;
+    --sidebar-muted: #b4bcc4;
+    --sidebar-accent: #ff7a66;
   }
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #fbf3e7;
-  --text: #1f2623;
-  --muted: #62706a;
-  --accent: #9b4d14;
-  --card: #fffaf1;
-  --border: #dfd3c2;
-  --focus: #c7641c;
+  --bg: #fff;
+  --text: #15181b;
+  --muted: #5a626a;
+  --accent: #c02412;
+  --card: #fff;
+  --border: #d9dde1;
+  --focus: #c02412;
+  --sidebar-bg: #e4e7ea;
+  --sidebar-text: #15181b;
+  --sidebar-muted: #4b535b;
+  --sidebar-accent: #c02412;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #181512;
-  --text: #e6e1d9;
-  --muted: #aaa39b;
-  --accent: #ffb15c;
-  --card: #211c17;
-  --border: #3a2a1d;
-  --focus: #f5c16c;
+  --bg: #111315;
+  --text: #eceff1;
+  --muted: #a4acb4;
+  --accent: #ff8a78;
+  --card: #1b1e21;
+  --border: #363b40;
+  --focus: #ff8a78;
+  --sidebar-bg: #202428;
+  --sidebar-text: #fff;
+  --sidebar-muted: #b4bcc4;
+  --sidebar-accent: #ff7a66;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1,
+h3 {
+  text-wrap: balance;
 }
 
 body {
@@ -76,7 +95,8 @@ a {
 }
 
 .site-sidebar {
-  background: radial-gradient(circle at top left, #241a12 0, var(--sidebar-bg) 34rem);
+  background: var(--sidebar-bg);
+  box-sizing: border-box;
   color: var(--sidebar-text);
   padding: 30px 22px;
 }
@@ -91,7 +111,6 @@ a {
   height: 112px;
   border: 3px solid var(--sidebar-accent);
   border-radius: 999px;
-  box-shadow: 0 0 0 8px rgb(255 158 61 / 12%);
   object-fit: cover;
 }
 
@@ -111,7 +130,7 @@ a {
 .sidebar-nav a,
 .sidebar-social a {
   align-items: center;
-  color: var(--sidebar-amber);
+  color: var(--sidebar-text);
   display: inline-flex;
   gap: 7px;
   text-decoration: none;
@@ -147,6 +166,10 @@ a {
 a:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
+}
+
+.site-sidebar a:focus-visible {
+  outline-color: var(--sidebar-accent);
 }
 
 .theme-icon {
@@ -221,8 +244,8 @@ a:focus-visible {
 
 .writing-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
   margin: 14px 0 34px;
 }
 
@@ -234,7 +257,30 @@ a:focus-visible {
   border: 1px solid var(--border);
   border-radius: 16px;
   background: var(--card);
-  padding: 22px;
+  overflow-wrap: anywhere;
+  padding: 20px 24px;
+  position: relative;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.card p {
+  margin-block: 8px;
+}
+
+.card .badge {
+  margin-top: 0;
+}
+
+/* The post the dots are currently drawing. */
+.card.now {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--accent);
+  }
 }
 
 .card h3 {
@@ -248,14 +294,136 @@ a:focus-visible {
   text-decoration: none;
 }
 
+/* The whole card is clickable. */
+.card h3 a::after {
+  border-radius: 16px;
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+.card h3 a:focus-visible {
+  outline: 0;
+}
+
+.card h3 a:focus-visible::after {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
 time,
-.card p {
+.card p:not(.badge) {
   color: var(--muted);
+}
+
+/* 144 dots that draw whichever post you're looking at. See js/post-dots.js. */
+.post-dots {
+  background: var(--sidebar-bg);
+  color: var(--sidebar-accent);
+}
+
+.post-dots canvas {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.post-dots a {
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--sidebar-text);
+  display: -webkit-box;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+@media (min-width: 880px) {
+  .post-dots {
+    bottom: 0;
+    box-sizing: border-box;
+    left: 0;
+    padding: 0 20px 22px;
+    position: fixed;
+    width: 280px;
+  }
+
+  .post-dots canvas {
+    aspect-ratio: 1;
+    height: auto;
+    max-height: calc(100vh - 440px);
+  }
+
+  .post-dots a {
+    display: none;
+  }
+}
+
+/* Too short to fit under the links. */
+@media (min-width: 880px) and (max-height: 640px) {
+  .post-dots {
+    display: none;
+  }
+}
+
+/* On phones it's a slim bar that slides in once the header has scrolled away. */
+@media (max-width: 879px) {
+  html:has(.post-dots) {
+    scroll-padding-top: 112px;
+  }
+
+  .post-dots {
+    align-items: center;
+    display: grid;
+    border-bottom: 1px solid var(--border);
+    gap: 18px;
+    grid-template-columns: 72px minmax(0, 1fr);
+    left: 0;
+    padding: 12px 20px;
+    position: fixed;
+    right: 0;
+    top: 0;
+    transform: translateY(-100%);
+    transition: transform 0.25s ease-out, visibility 0.25s;
+    visibility: hidden;
+    z-index: 10;
+  }
+
+  .post-dots canvas {
+    height: 72px;
+    width: 72px;
+  }
+
+  .post-dots.shown {
+    transform: none;
+    visibility: visible;
+  }
+}
+
+@media (max-width: 879px) and (prefers-reduced-motion: reduce) {
+  .post-dots {
+    transition: none;
+  }
 }
 
 .article {
   max-width: 760px;
-  margin: 48px auto 80px;
+  margin: 48px auto 40px;
+}
+
+.next {
+  margin: 0 auto 60px;
+  max-width: 760px;
+}
+
+.article-body {
+  overflow-wrap: break-word;
+}
+
+/* Long file paths wrap instead of pushing the page wider than a phone. */
+.article-body :not(pre) > code {
+  overflow-wrap: anywhere;
 }
 
 .article-body :is(h1, h2, h3, h4, h5, h6)[id] {
@@ -776,7 +944,13 @@ time,
 
 @media (max-width: 879px) {
   .site-sidebar {
-    padding: 24px 20px;
+    padding: 32px 20px 36px;
+  }
+
+  .content-toolbar,
+  .app-container,
+  .site-footer {
+    width: min(820px, calc(100% - 40px));
   }
 
   .profile-avatar {

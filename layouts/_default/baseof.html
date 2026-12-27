@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{ site.Params.description }}">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0f0f'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23ff9e3d'/%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e4e7ea'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23c02412'/%3E%3C/svg%3E">
     <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
     <script>
       try {
@@ -14,14 +14,16 @@
         }
       } catch {}
     </script>
-    {{ with resources.Get "css/main.css" }}
+    {{ with resources.Get "css/main.css" | fingerprint }}
       <link rel="stylesheet" href="{{ .RelPermalink }}">
     {{ end }}
     {{ with .OutputFormats.Get "rss" }}
       <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
     {{ end }}
+    <noscript><style>.post-dots{display:none!important}</style></noscript>
   </head>
   <body>
+    {{ $hasDots := or .IsHome (eq .Section "writing") }}
     <div class="app-shell">
       <aside class="site-sidebar">
         <a class="profile-link" href="/" aria-label="{{ site.Title }} home">
@@ -52,6 +54,9 @@
           </div>
         {{ end }}
       </aside>
+      {{ if $hasDots }}
+        <div class="post-dots" aria-hidden="true"><canvas data-stage></canvas><a tabindex="-1" href="#" data-stage-title></a></div>
+      {{ end }}
       <div class="content-shell">
         <div class="content-toolbar">
           <button type="button" class="theme-toggle" data-theme-toggle aria-label="Theme: System" title="Theme: System">
@@ -71,6 +76,11 @@
     {{ end }}
     {{ with resources.Get "js/lightbox.js" }}
       <script type="module" src="{{ .RelPermalink }}"></script>
+    {{ end }}
+    {{ if $hasDots }}
+      {{ with slice (resources.Get "js/dot-shapes.js") (resources.Get "js/post-dots.js") | resources.Concat "js/post-dots.bundle.js" | fingerprint }}
+        <script type="module" src="{{ .RelPermalink }}"></script>
+      {{ end }}
     {{ end }}
     {{ if eq .Section "activities" }}
       {{ with resources.Get "js/activity-search.js" }}
