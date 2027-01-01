@@ -1,6 +1,5 @@
 ---
 title: "Things I've built"
-draft: true
 outputs: ["HTML"]
 cascade:
   _build:
