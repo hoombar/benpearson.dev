@@ -55,12 +55,15 @@ function chooser(elements, wake) {
   return () => {
     if (held?.isConnected && held.offsetParent) return held;
     const line = readingLine();
+    const boxes = elements.filter(el => el.offsetParent).map(el => ({ el, r: el.getBoundingClientRect() }));
     let best = null, gap = Infinity;
-    for (const el of elements) {
-      if (!el.offsetParent) continue;
-      const r = el.getBoundingClientRect(), mid = r.top + r.height / 2;
-      if (mid < 0 || mid > innerHeight) continue;
-      if (Math.abs(mid - line) < gap) { gap = Math.abs(mid - line); best = el; }
+    for (const { el, r } of boxes) {
+      // Tiles side by side take turns, left to right, as the line moves down their row.
+      const row = boxes.filter(b => Math.abs(b.r.top - r.top) < 2);
+      const turn = (row.filter(b => b.r.left < r.left).length + .5) / row.length;
+      const spot = r.top + r.height * turn;
+      if (spot < 0 || spot > innerHeight) continue;
+      if (Math.abs(spot - line) < gap) { gap = Math.abs(spot - line); best = el; }
     }
     return best;
   };

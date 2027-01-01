@@ -1,21 +1,29 @@
 {{ define "main" }}
+  {{ $projects := partial "projects.html" . }}
   <section class="page-heading projects-heading">
     <h1>{{ .Title }}</h1>
     {{ .Content }}
   </section>
-  <div class="wall">
-    {{ range $i, $p := partial "projects.html" . }}
-      {{ $dots := partial "post-dots.html" . }}
-      <article class="wall-item" data-card data-d="{{ $dots.d }}" data-letter="{{ $dots.letter }}" data-title="{{ .Title }}">
-        <a class="wall-cover" href="{{ .Params.live | default .Params.code }}" tabindex="-1" aria-hidden="true">{{ partial "project-cover.html" (dict "page" . "lazy" (gt $i 2) "sizes" (cond (eq $i 0) "(min-width: 880px) 1100px, 100vw" "(min-width: 880px) 620px, 100vw")) }}</a>
-        <div class="wall-text">
-          <h2><a href="{{ .Params.live | default .Params.code }}">{{ .Title }}</a></h2>
-          <p>{{ .Params.summary }}</p>
-          {{ partial "project-links.html" (dict "page" .) }}
-          {{ partial "project-note.html" . }}
+  {{ range slice (dict "title" "Open in your browser" "items" (where $projects "Params.live" "!=" nil)) (dict "title" "Run it yourself" "items" (where $projects "Params.live" nil)) }}
+    {{ if .items }}
+      <section class="project-group">
+        <h2>{{ .title }}</h2>
+        <div class="project-tiles">
+          {{ range .items }}
+            {{ $dots := partial "post-dots.html" . }}
+            <article class="card project-tile" data-card data-d="{{ $dots.d }}" data-letter="{{ $dots.letter }}" data-title="{{ .Title }}">
+              {{ partial "project-cover.html" (dict "page" . "lazy" true "sizes" "(min-width: 1000px) 540px, 100vw") }}
+              <div class="project-text">
+                <h3><a href="{{ .Params.live | default .Params.code }}">{{ .Title }}</a></h3>
+                <p class="project-meta">{{ .Params.kind_label }}, {{ .Date.Format "January 2006" }}</p>
+                <p class="project-summary">{{ .Params.summary }}</p>
+                {{ partial "project-links.html" (dict "page" .) }}
+                {{ partial "project-note.html" . }}
+              </div>
+            </article>
+          {{ end }}
         </div>
-      </article>
+      </section>
     {{ end }}
-  </div>
-  {{ partial "project-designs.html" . }}
+  {{ end }}
 {{ end }}

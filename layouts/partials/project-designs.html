@@ -1,7 +1,0 @@
-{{- /* Preview only: flips between the design options. Delete once one is chosen. */ -}}
-<nav class="design-switch" aria-label="Design options">
-  {{ $here := .RelPermalink }}
-  {{ range slice (slice "/projects/" "1 Wall") (slice "/projects/catalogue/" "2 Catalogue") (slice "/projects/arcade/" "3 Arcade") }}
-    <a href="{{ index . 0 }}"{{ if eq $here (index . 0) }} aria-current="page"{{ end }}>{{ index . 1 }}</a>
-  {{ end }}
-</nav>
