@@ -106,18 +106,6 @@
   .project-tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  /* An odd one out fills the last row, with its text beside the picture. */
-  .project-tile:last-child:nth-child(odd) {
-    flex-direction: row;
-    grid-column: 1 / -1;
-  }
-
-  .project-tile:last-child:nth-child(odd) > img {
-    align-self: flex-start;
-    border-radius: 15px 0 0 15px;
-    width: 50%;
-  }
 }
 
 @media (max-width: 879px) {
