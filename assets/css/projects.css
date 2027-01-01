@@ -102,7 +102,7 @@
   margin: 8px 0 0;
 }
 
-@media (min-width: 1000px) {
+@media (min-width: 640px) {
   .project-tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -125,5 +125,20 @@
   .app-container,
   .site-footer {
     width: calc(100% - 40px);
+  }
+}
+
+/* Two across in a small space, such as a phone on its side. */
+@media (min-width: 640px) and (max-width: 1099px) {
+  .project-tiles {
+    gap: 18px;
+  }
+
+  .project-text {
+    padding: 18px 18px 16px;
+  }
+
+  .project-tile h3 {
+    font-size: 1.45rem;
   }
 }

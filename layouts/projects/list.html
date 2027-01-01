@@ -12,7 +12,7 @@
           {{ range .items }}
             {{ $dots := partial "post-dots.html" . }}
             <article class="card project-tile" data-card data-d="{{ $dots.d }}" data-letter="{{ $dots.letter }}" data-title="{{ .Title }}">
-              {{ partial "project-cover.html" (dict "page" . "lazy" true "sizes" "(min-width: 1000px) 540px, 100vw") }}
+              {{ partial "project-cover.html" (dict "page" . "lazy" true "sizes" "(min-width: 1000px) 540px, (min-width: 640px) 50vw, 100vw") }}
               <div class="project-text">
                 <h3><a href="{{ .Params.live | default .Params.code }}">{{ .Title }}</a></h3>
                 <p class="project-meta">{{ .Params.kind_label }}, {{ .Date.Format "January 2006" }}</p>
