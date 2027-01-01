@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-128 -128 256 256" fill="none" stroke="currentColor" stroke-width="4">
+  <path d="M-112 -20V112"/>
+  <path d="M-112 112H-84V44H44V112H72V-20"/>
+  <path d="M-112 -20H30"/>
+  <path d="M30 -20L44 -92L70 -66H96L124 -40V-20H92L72 -6"/>
+  <path d="M44 -92L22 -52"/>
+  <path d="M-112 -20L-126 -72"/>
+</svg>

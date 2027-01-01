@@ -1,0 +1,3 @@
+{{- /* Every project: featured ones first, then newest first. */ -}}
+{{- $all := (site.GetPage "/projects").RegularPages.ByDate.Reverse -}}
+{{- return (where $all "Params.featured" true | append (where $all "Params.featured" "ne" true)) -}}

@@ -1,4 +1,8 @@
-{{- /* The post's drawing: every path in an optional dots.svg, plus a letter to use when there isn't one. */ -}}
+{{- /* The drawing: every path in an optional dots.svg (a project without one borrows its post's), plus a letter to use when there isn't one. */ -}}
 {{- $d := "" -}}
-{{- with .Resources.GetMatch "dots.svg" }}{{ range findRESubmatch `\sd="([^"]+)"` .Content }}{{ $d = printf "%s%s" $d (index . 1) }}{{ end }}{{ end -}}
+{{- $svg := .Resources.GetMatch "dots.svg" -}}
+{{- if and (not $svg) .Params.post -}}
+  {{- with site.GetPage (printf "/writing/%s" .Params.post) }}{{ $svg = .Resources.GetMatch "dots.svg" }}{{ end -}}
+{{- end -}}
+{{- with $svg }}{{ range findRESubmatch `\sd="([^"]+)"` .Content }}{{ $d = printf "%s%s" $d (index . 1) }}{{ end }}{{ end -}}
 {{- return (dict "d" $d "letter" (index (findRE `[\p{L}\p{N}]` .Title 1) 0 | default "B")) -}}

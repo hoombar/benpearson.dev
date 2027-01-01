@@ -1,0 +1,36 @@
+{{ define "main" }}
+  {{ $projects := partial "projects.html" . }}
+  <section class="page-heading projects-heading">
+    <h1>{{ .Title }}</h1>
+  </section>
+  <div class="catalogue">
+    <div class="catalogue-lists">
+      {{ range slice (dict "title" "Open in your browser" "items" (where $projects "Params.live" "!=" nil)) (dict "title" "Run it yourself" "items" (where $projects "Params.live" nil)) }}
+        {{ if .items }}
+          <section>
+            <h2>{{ .title }}</h2>
+            {{ range .items }}
+              {{ $dots := partial "post-dots.html" . }}
+              <article class="catalogue-item" data-card data-preview="{{ .File.ContentBaseName }}" data-d="{{ $dots.d }}" data-letter="{{ $dots.letter }}" data-title="{{ .Title }}">
+                <div class="catalogue-thumb">{{ partial "project-cover.html" (dict "page" . "lazy" true "sizes" "(min-width: 600px) 240px, 100vw") }}</div>
+                <div>
+                  <h3><a href="{{ .Params.live | default .Params.code }}">{{ .Title }}</a></h3>
+                  <p class="catalogue-meta">{{ .Params.kind_label }}, {{ .Date.Format "January 2006" }}</p>
+                  <p>{{ .Params.summary }}</p>
+                  {{ partial "project-links.html" (dict "page" .) }}
+                </div>
+              </article>
+            {{ end }}
+          </section>
+        {{ end }}
+      {{ end }}
+    </div>
+    <div class="catalogue-preview" aria-hidden="true">
+      {{ range $i, $p := $projects }}
+        <figure data-for="{{ .File.ContentBaseName }}"{{ if eq $i 0 }} class="on"{{ end }}>{{ partial "project-cover.html" (dict "page" . "sizes" "560px") }}{{ partial "project-note.html" . }}</figure>
+      {{ end }}
+    </div>
+  </div>
+  {{ partial "project-designs.html" . }}
+  {{ with resources.Get "js/projects-catalogue.js" }}<script type="module" src="{{ .RelPermalink }}"></script>{{ end }}
+{{ end }}

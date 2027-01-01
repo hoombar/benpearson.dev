@@ -51,6 +51,29 @@ Make one at `/dot-maker/` on the draft preview server, which also has a prompt f
 asking a coding agent. That page is a draft, so production builds skip it. Every
 `<path>` in the file is used; other shapes are ignored.
 
+### Projects
+
+Each thing on the Projects page is a folder in `content/projects/`. To add one, create
+`content/projects/my-project/index.md` and put a 1280×800 `cover.webp` next to it:
+
+```yaml
+---
+title: "My Project"
+date: 2027-01-31
+kind_label: Game
+summary: "One or two sentences about what it does."
+live: "https://my-project.benpearson.dev/" # leave out if there's nothing to open
+live_label: "Open it"                       # optional, defaults to "Play it"
+code: "https://github.com/hoombar/my-project" # only if the repository is public
+post: my-post-slug                          # optional, links to the article
+---
+```
+
+Include `live`, `code` or both. Projects are listed newest first; `featured: true` puts one
+at the top. Optional `cover_note` or `cover_credit` adds a small line under the picture.
+The sidebar drawing comes from a `dots.svg` in the same folder, then from the linked
+post's drawing, then from the first letter of the title. Projects don't get pages of their own.
+
 ### Images And Other Post Media
 
 Store post media in the same page bundle as `index.md`. Commit those files with the post so Cloudflare Pages has them during the Hugo build.

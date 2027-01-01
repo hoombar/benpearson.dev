@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-128 -128 256 256" fill="none" stroke="currentColor" stroke-width="4">
+  <path d="M-116 -10A76 56 0 0 1 -40 -56H36A68 62 0 1 1 36 56H-40A76 56 0 0 1 -116 -10"/>
+  <path d="M-72 50V116H-96"/>
+  <path d="M-22 58V116H-46"/>
+  <path d="M30 58V116H6"/>
+  <path d="M74 62V116H50"/>
+  <path d="M30 -58L14 -116"/>
+  <path d="M68 -66L90 -116"/>
+  <path d="M50 -10a13 13 0 1 1 26 0a13 13 0 1 1 -26 0"/>
+</svg>

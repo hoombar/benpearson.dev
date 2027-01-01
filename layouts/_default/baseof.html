@@ -17,13 +17,16 @@
     {{ with resources.Get "css/main.css" | fingerprint }}
       <link rel="stylesheet" href="{{ .RelPermalink }}">
     {{ end }}
+    {{ if eq .Type "projects" }}{{ with resources.Get "css/projects.css" | fingerprint }}
+      <link rel="stylesheet" href="{{ .RelPermalink }}">
+    {{ end }}{{ end }}
     {{ with .OutputFormats.Get "rss" }}
       <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
     {{ end }}
     <noscript><style>.post-dots{display:none!important}</style></noscript>
   </head>
   <body>
-    {{ $hasDots := or .IsHome (eq .Section "writing") }}
+    {{ $hasDots := or .IsHome (eq .Section "writing") (eq .Type "projects") }}
     <div class="app-shell">
       <aside class="site-sidebar">
         <a class="profile-link" href="/" aria-label="{{ site.Title }} home">
@@ -36,6 +39,7 @@
         <nav class="sidebar-nav" aria-label="Main navigation">
           <a href="/">Home</a>
           <a href="/writing/">Writing</a>
+          {{ with site.GetPage "/projects" }}<a href="{{ .RelPermalink }}">Projects</a>{{ end }}
         </nav>
         {{ with site.Params.social }}
           <div class="sidebar-social" aria-label="Social links">

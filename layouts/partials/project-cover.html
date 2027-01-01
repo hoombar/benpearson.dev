@@ -1,0 +1,5 @@
+{{- /* dict "page" . "sizes" "..." "lazy" bool */ -}}
+{{- with .page.Resources.GetMatch "cover.*" -}}
+  {{- $small := .Resize "640x webp q82" -}}
+  <img src="{{ .RelPermalink }}" srcset="{{ $small.RelPermalink }} 640w, {{ .RelPermalink }} {{ .Width }}w" sizes="{{ $.sizes }}" width="{{ .Width }}" height="{{ .Height }}" alt=""{{ if $.lazy }} loading="lazy"{{ end }}>
+{{- end -}}

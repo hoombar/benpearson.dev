@@ -1,0 +1,7 @@
+{{- /* Live version, code and post: whichever of them the project has. */ -}}
+{{- $p := .page -}}
+<ul class="project-links">
+  {{ with $p.Params.live }}<li><a href="{{ . }}" aria-label="{{ $p.Params.live_label | default "Play it" }}: {{ $p.Title }}">{{ $p.Params.live_label | default "Play it" }}</a></li>{{ end }}
+  {{ with $p.Params.code }}<li><a href="{{ . }}" aria-label="Get the code: {{ $p.Title }}">Get the code</a></li>{{ end }}
+  {{ with $p.Params.post }}{{ with site.GetPage (printf "/writing/%s" .) }}<li><a href="{{ .RelPermalink }}" aria-label="Read about {{ $p.Title }}">Read about it</a></li>{{ end }}{{ end }}
+</ul>
